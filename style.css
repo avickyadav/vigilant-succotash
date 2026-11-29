@@ -890,7 +890,7 @@ svg.tech-logo { color: var(--muted); filter: none; }
     .stop:hover .stop-dot, .stop:focus-within .stop-dot { transform: none; }
 }
 
-/* Piko marker + "you are here" label */
+/* Piko marker + "I'm here" label */
 .trail-marker {
     position: absolute; left: 0; top: 0; width: 40px; height: 40px;
     margin: -50px 0 0 -20px; pointer-events: none; z-index: 2; will-change: transform;

@@ -194,7 +194,7 @@ Chat window:
 
 ### 3.3 The Trail — Career Journey rebuild (`#journey`)
 
-**Metaphor:** a hand-drawn path that the visitor *walks* by scrolling. Piko travels along it and sits at "You are here". The path continues past "now" as a dashed line into a **Next Chapter** card — the notice-period provision.
+**Metaphor:** a hand-drawn path that the visitor *walks* by scrolling. Piko travels along it and sits at "I'm here". The path continues past "now" as a dashed line into a **Next Chapter** card — the notice-period provision.
 
 **Single source of truth (top of `script.js`):**
 ```js
@@ -227,7 +227,7 @@ Each stop is compact by default (mono date, Poppins title, one line, ≤2 neutra
 - Desktop (≥1024): path is an SVG drawn behind the list; stops alternate left/right of a gently curving S-line. JS computes the path through each stop's dot (`getBoundingClientRect` relative to the wrapper), using cubic Béziers; recompute on `ResizeObserver`.
 - Tablet/mobile (<1024): straight vertical rail 24px from the left; stops on the right; same SVG technique with a straight line (simpler + robust).
 - Past segment: solid `--text` 2px. Future segment (now → next): dashed `--muted`.
-- **Scroll-linked drawing:** `stroke-dasharray = length; stroke-dashoffset` mapped to how far the section has scrolled through the viewport (rAF-throttled scroll listener). The tip position = `path.getPointAtLength(progress*len)`; the Piko marker (40px clone) is translated to that point, but **clamped at the "Now" stop** — it never walks into the future. When it reaches Now it switches to `happy` once, then `idle`, and a mono label "YOU ARE HERE" fades in.
+- **Scroll-linked drawing:** `stroke-dasharray = length; stroke-dashoffset` mapped to how far the section has scrolled through the viewport (rAF-throttled scroll listener). The tip position = `path.getPointAtLength(progress*len)`; the Piko marker (40px clone) is translated to that point, but **clamped at the "Now" stop** — it never walks into the future. When it reaches Now it switches to `happy` once, then `idle`, and a mono label "I'M HERE" fades in.
 - Stop dots: past = filled; current = accent with a pulsing ring; next = dashed outline.
 - Reduced motion: path fully drawn, Piko static at Now.
 - Remove the old staircase markup, CSS (`.stair-*`) and the person figurine SVG.
