@@ -347,6 +347,7 @@ const navSpy = {
         { group: 'Actions', label: 'Download CV', kw: 'resume pdf', icon: 'download', run: () => openUrl('./assets/Ashish_Yadav_CV.pdf') },
         { group: 'Actions', label: 'Copy email', kw: 'contact mail address', icon: 'copy', hint: CONTACT_EMAIL, run: () => copyEmail() },
         { group: 'Actions', label: 'Open LinkedIn', kw: 'social profile', icon: 'link', run: () => openUrl('https://linkedin.com/in/avickyadav') },
+        { group: 'Actions', label: 'Open Cooksy', kw: 'recipes cooking app project live demo', icon: 'link', hint: 'live', run: () => openUrl('https://cooksy.avickyadav.in') },
         { group: 'Actions', label: 'Open GitHub', kw: 'code repos social', icon: 'link', run: () => openUrl('https://github.com/avickyadav') },
         { group: 'Actions', label: 'Toggle theme', kw: 'dark light mode', icon: 'theme', run: () => toggleTheme() },
         { group: 'Actions', label: 'Back to top', kw: 'scroll up home', icon: 'up', run: () => scrollToSection('profile') }
@@ -939,8 +940,13 @@ const navSpy = {
             reply: "At **Metacube Software** (Oct 2021 – Sep 2025), Ashish built a React + GraphDB RAG UI (**80%** faster responses), shipped GPT-4.5 & Gemini microservices, and an AI revenue-growth tool (+**30%** engagement)."
         },
         {
+            pattern: /\b(cooksy|recipes?|cook|cooking|food|kitchen|demo|side\s*project)\b/i,
+            reply: "**Cooksy** is Ashish's live side project: pick the ingredients you have, set your time and diet, and it suggests everyday Indian recipes. 54 recipes, 136 ingredients, built with Next.js.",
+            actions: [{ label: 'Open Cooksy', href: 'https://cooksy.avickyadav.in' }, { label: 'See it on the page', scrollTo: '#proj-cooksy' }]
+        },
+        {
             pattern: /\b(project|projects|built|best|mcp server|face|iot|portfolio)\b/i,
-            reply: "Top picks: **Personal MCP Server** for autonomous Claude dev workflows, the **AI Revenue Growth tool** (+30% engagement), **Face Recognition** (95% accuracy) and **IoT Home Automation** (-30% energy). My favourite is the MCP server.",
+            reply: "Live right now: **Cooksy**, a recipe finder for what's in your kitchen. Other top picks: **Personal MCP Server** for autonomous Claude dev workflows, the **AI Revenue Growth tool** (+30% engagement), **Face Recognition** (95% accuracy) and **IoT Home Automation** (-30% energy). My favourite is the MCP server.",
             actions: [{ label: 'See projects', scrollTo: '#projects' }]
         },
         {
@@ -1229,7 +1235,7 @@ const navSpy = {
     let raf = 0, ev = null;
     document.addEventListener('pointermove', (e) => {
         if (!hover.matches || prefersReducedMotion() || e.pointerType === 'touch') return;
-        const card = e.target.closest && e.target.closest('.xp-card, .project-card, .rec-card');
+        const card = e.target.closest && e.target.closest('.xp-card, .project-card, .rec-card, .spotlight');
         if (!card) return;
         ev = { card, x: e.clientX, y: e.clientY };
         if (raf) return;
@@ -1320,6 +1326,7 @@ const STACK_CONTEXTS = {
     rgm:      { label: 'RGM tool',                 target: 'proj-rgm' },
     face:     { label: 'Face Recognition project', target: 'proj-face' },
     iot:      { label: 'IoT project',              target: 'proj-iot' },
+    cooksy:   { label: 'Cooksy (live)',            target: 'proj-cooksy' },
     ai102:    { label: 'AI-102 certification',     target: 'stop-3' }
 };
 // Only techs with evidence on this page (Experience bullets, trail cards, project tags, certification).
@@ -1330,7 +1337,7 @@ const STACK_USAGE = {
     mcp:        ['pratham', 'mcp'],
     rag:        ['pratham', 'metacube', 'mcp'],
     vector:     ['mcp'],
-    react:      ['pratham', 'metacube', 'rgm'],
+    react:      ['pratham', 'metacube', 'rgm', 'cooksy'],
     redux:      ['metacube', 'rgm'],
     mui:        ['metacube', 'rgm'],
     python:     ['pratham', 'mcp', 'face', 'iot'],

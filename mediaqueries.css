@@ -258,3 +258,17 @@
     .cmdk-btn { display: none; }
     .logo { font-size: 1.2rem; }
 }
+
+/* Cooksy spotlight — stack below 900px: mockup on top, copy below */
+@media screen and (max-width: 900px) {
+    .spotlight { grid-template-columns: minmax(0, 1fr); }
+    .spot-visual { order: -1; min-height: 0; aspect-ratio: 16 / 10; border-left: 0; border-bottom: 1px solid var(--border); }
+    .spot-browser { left: 12%; top: 12%; width: 96%; }
+    .spot-phone { left: 5%; width: 26%; bottom: -30%; }
+    .spot-copy { padding: var(--sp-6) var(--sp-5); }
+}
+@media screen and (max-width: 480px) {
+    .spot-stats { gap: var(--sp-4); }
+    .spot-stats dd { font-size: var(--fs-lg); }
+    .spot-cta { align-self: stretch; justify-content: center; }
+}
