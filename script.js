@@ -3,7 +3,7 @@
    ============================================= */
 
 // Next-chapter config: flip status/company/role to update Piko (and later the Journey/hero).
-const NEXT_CHAPTER = { status: 'notice', company: '', role: '', start: '7 Dec 2026', logo: '' };
+const NEXT_CHAPTER = { status: 'joined', company: 'EPAM Systems', role: 'Senior Software Engineer · Full-Stack GenAI', start: '7 Dec 2026', logo: './assets/logos/epam.png' };
 
 // ===== SECTIONS — single source for the rail, tab bar and command palette =====
 // `tab`: label if this section has its own mobile tab; `tabOf`: which tab it highlights otherwise.
@@ -353,7 +353,7 @@ const navSpy = {
         { group: 'Actions', label: 'Back to top', kw: 'scroll up home', icon: 'up', run: () => scrollToSection('profile') }
     ];
     const PIKO = [
-        { group: 'Piko', label: "What's next for Ashish?", kw: 'ask piko notice joining new role', icon: 'sparkle', run: () => askPiko("What's next for Ashish?") }
+        { group: 'Piko', label: "Where does Ashish work now?", kw: 'ask piko epam current role joined', icon: 'sparkle', run: () => askPiko("Where does Ashish work now?") }
     ];
     const ALL = NAVIGATE.concat(ACTIONS, PIKO);
 
@@ -880,8 +880,9 @@ const navSpy = {
     function nextChapterReply() {
         const n = NEXT_CHAPTER;
         if (n.company) {
-            const role = n.role ? ` as **${esc(n.role)}**` : '';
-            if (n.status === 'joined') return `Ashish is now at **${esc(n.company)}**${role}, since **${esc(n.start)}**.`;
+            const [title, track] = String(n.role || '').split(' · ');
+            const role = title ? ` as a **${esc(title)}**${track ? ` on the ${esc(track)} track` : ''}` : '';
+            if (n.status === 'joined') return `Ashish joined **${esc(n.company)}**${role} on **${esc(n.start)}**. Before that he spent a year at **Pratham Software** building agentic GenAI apps.`;
             return `Ashish is joining **${esc(n.company)}**${role} on **${esc(n.start)}**. He's wrapping up at **Pratham** first.`;
         }
         return `Ashish is wrapping up at **Pratham** and starts a new role on **${esc(n.start)}**. Details soon — I'm sworn to secrecy until then 🌱`;
@@ -898,7 +899,7 @@ const navSpy = {
             happy: true
         },
         {
-            pattern: /\b(next|notice|joining|joined|available|availability)\b|new\s+(company|role|job|team)|what'?s\s+next/i,
+            pattern: /\b(next|notice|joining|joined|available|availability|epam|current|currently)\b|new\s+(company|role|job|team)|what'?s\s+next|where.*work/i,
             reply: nextChapterReply,
             actions: [{ label: 'See the journey', scrollTo: '#journey' }]
         },
@@ -931,8 +932,8 @@ const navSpy = {
             actions: [{ label: 'Read recommendations', scrollTo: '#recommendations' }]
         },
         {
-            pattern: /\b(pratham|current|currently|consulting|present)\b/i,
-            reply: "At **Pratham Software** (Oct 2025 – Present), Ashish builds agentic GenAI products for **a top-3 management consulting firm** — cutting analyst research time ~**35%** via RAG and turnaround ~**40%** with Claude/OpenAI + FastAPI/React.",
+            pattern: /\b(pratham|consulting)\b/i,
+            reply: "At **Pratham Software** (Oct 2025 – Nov 2026), Ashish built agentic GenAI products for **a top-3 management consulting firm** — cutting analyst research time ~**35%** via RAG and turnaround ~**40%** with Claude/OpenAI + FastAPI/React.",
             actions: [{ label: 'See experience', scrollTo: '#experience' }]
         },
         {
@@ -1586,6 +1587,7 @@ function renderNextChapter() {
     const shortDate = parsed ? `${parsed.day ? parsed.day + ' ' : ''}${MON[parsed.mon]}` : (n.start || 'soon');
     const endMon = parsed ? (parsed.mon === 0 ? `Dec ${parsed.year - 1}` : `${MON[parsed.mon - 1]} ${parsed.year}`) : '';
     const joined = n.status === 'joined' && !!n.company;
+    const MON_LONG = (p) => (p ? `${MON[p.mon]} ${p.year}` : '');
     const hasCo = !!n.company;
     const $ = (sel) => document.querySelector(sel);
     const dot = '<span class="stop-dot" aria-hidden="true"></span>';
@@ -1609,15 +1611,20 @@ function renderNextChapter() {
 
     if (joined) {
         now.hidden = true;
-        next.dataset.state = 'current'; next.dataset.map = 'Now';
-        next.innerHTML = `${dot}<div class="stop-card"><p class="stop-date">From ${esc(n.start)}</p>
-            <div class="stop-head">${logo}<h3 class="stop-title">${esc(n.company)}</h3></div>
-            ${n.role ? `<p class="stop-sum">${esc(n.role)}</p>` : ''}</div>`;
+        next.dataset.state = 'current'; next.dataset.map = 'Now · ' + n.company.split(' ')[0];
+        const tile = n.logo ? `<img decoding="async" loading="lazy" width="200" height="200" src="${esc(n.logo)}" alt="">` : '';
+        if (tile) { next.classList.add('stop--role'); next.dataset.type = 'role'; }
+        next.innerHTML = `${tile ? `<span class="stop-dot" aria-hidden="true">${tile}</span>` : dot}<div class="stop-card">
+            <div class="role-head">${tile ? `<span class="logo-tile">${tile}</span>` : ''}<div class="role-id">
+                <h3 class="stop-title">${esc(n.company)}</h3>${n.role ? `<p class="role-line">${esc(n.role)}</p>` : ''}</div></div>
+            <p class="stop-date role-meta"><span>${esc(MON_LONG(parsed) || n.start)} — Present</span><span class="pill">New</span></p>
+            <p class="stop-sum">Day one on the full-stack GenAI track. The story gets written here as the work ships.</p></div>`;
         ghost.hidden = false;
         ghost.innerHTML = `${dot}<div class="stop-card"><p class="stop-date">Next</p>
             <h3 class="stop-title">What&#8217;s next?</h3><p class="stop-sum">Not written yet.</p></div>`;
     } else {
         now.hidden = false; ghost.hidden = true; ghost.innerHTML = '';
+        next.classList.remove('stop--role'); delete next.dataset.type;
         now.innerHTML = `${dot}<div class="stop-card"><p class="stop-date">Now</p>
             <h3 class="stop-title">Serving notice</h3><p class="stop-sum">Wrapping up handovers</p>
             <div class="now-bar" aria-hidden="true"><span>Handover in progress</span><i></i></div></div>`;
